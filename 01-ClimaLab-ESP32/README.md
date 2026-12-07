@@ -1,46 +1,30 @@
 # 🌡️ 01 - ClimaLab ESP32 (Monitor Ambiental en la Nube)
 
-Estación meteorológica básica desarrollada con **ESP32** y un sensor digital **DHT11 / DHT22** que mide la temperatura y la humedad relativa del ambiente en tiempo real, enviando los datos por WiFi a un *dashboard* en la nube.
+> [!IMPORTANT]
+> Este proyecto se ha trasladado a su **repositorio propio**, con el código fuente, la documentación completa y las capturas:
+>
+> ### 👉 [github.com/LucPinheiro/ClimaLab-ESP32](https://github.com/LucPinheiro/ClimaLab-ESP32)
 
 ---
 
-## 🎯 Objetivos del proyecto
-* Configurar la conectividad WiFi en una placa **ESP32 DevKit V1**.
-* Capturar lecturas digitales de temperatura (°C) y humedad (%).
-* Enviar telemetría periódica a una plataforma IoT en la nube (**Arduino Cloud** / **Blynk**).
-* Visualizar métricas en vivo, gráficas históricas y configurar alertas por umbral en el móvil.
+## 📌 Resumen
+
+Sistema de telemetría IoT que publica temperatura y humedad **cada 5 segundos** en **Arduino IoT Cloud** para su monitorización en un dashboard en vivo con historial térmico.
+
+| | |
+| :--- | :--- |
+| **Placa** | Freenove ESP32-WROVER CAM (`ESP32 Wrover Module`) + placa de extensión GPIO |
+| **Datos (v1)** | Telemetría simulada con precisión decimal → próxima versión con **DHT11 / DHT22** en GPIO 14 |
+| **Nube** | Arduino IoT Cloud · Thing `ClimaLab_Thing` · variables `temperatura` y `Humidity` |
+| **Dashboard** | *Monitor ClimaLab*: gauge de temperatura + Historial Térmico (LIVE) |
+| **Estado** | ✅ v1 completada |
+
+<p align="center">
+  <a href="https://github.com/LucPinheiro/ClimaLab-ESP32">
+    <img src="https://raw.githubusercontent.com/LucPinheiro/ClimaLab-ESP32/main/docs/img/dashboard-monitor-climalab.png" alt="Dashboard Monitor ClimaLab en Arduino IoT Cloud" width="90%">
+  </a>
+</p>
 
 ---
 
-## 🧰 Materiales necesarios
-
-| Componente | Especificación | Cantidad |
-| :--- | :--- | :---: |
-| **Microcontrolador** | ESP32 DevKit V1 (30 pines, WiFi + Bluetooth) | 1 |
-| **Sensor** | Módulo DHT11 (o DHT22) de 3 pines con resistencia integrada | 1 |
-| **Cableado** | Cables Dupont hembra-hembra | 3 |
-| **Alimentación / Datos** | Cable USB-C (o Micro-USB según modelo) | 1 |
-
----
-
-## 🔌 Esquema de conexión (Pinout)
-
-> ⚠️ **Nota de seguridad:** Realizar todas las conexiones con la placa **desconectada** de la corriente. La ESP32 trabaja con lógica de **3,3 V**.
-
-| Pin en el módulo DHT11 | Pin en la ESP32 | Función |
-| :--- | :--- | :--- |
-| **`+` (VCC)** | **`3V3`** | Alimentación de 3,3 V |
-| **`-` (GND)** | **`GND`** | Tierra (común) |
-| **`OUT` (DATA)** | **`D4` (GPIO 4)** | Señal digital de datos |
-
----
-
-## 📊 Funcionamiento y resultados esperados
-* **Monitorización en tiempo real:** Actualización automática de temperatura y humedad cada 5 segundos en la app móvil y navegador web.
-* **Histórico de datos:** Registro visual mediante gráficas de las variaciones térmicas a lo largo del día.
-* **Sistema de alertas:** Notificaciones *push* automáticas al superar los **30 °C** o descender del **30 %** de humedad.
-
----
-
-## 📸 Capturas y evidencias
-*(Espacio reservado para añadir fotos del montaje físico y capturas del panel en la nube una vez finalizado).*
+⬅️ [Volver al portafolio](../README.md)
